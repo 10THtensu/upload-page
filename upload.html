@@ -1,11 +1,11 @@
 ﻿<!DOCTYPE html>
 <html lang="ja">
-<head>
-  　<meta charset="UTF-8" />
-    <title>アップロードページ</title>
-    <script type="module">
-      import * as UC from "https://cdn.jsdelivr.net/npm/@uploadcare/file-uploader@1/web/file-uploader.min.js";
-      UC.defineComponents(UC);
+  <head>
+    <meta charset="UTF-8" />
+    <title>動画アップロード</title>
+    <script src="https://ucarecdn.com/libs/widget/3.x/uploadcare.full.min.js"></script>
+    <script>
+      uploadcare.start();
     </script>
     <style>
       body {
@@ -13,15 +13,22 @@
         padding: 20px;
         text-align: center;
       }
+      input[type="hidden"] {
+        display: none;
+      }
     </style>
   </head>
   <body>
-    <h2>動画アップロード</h2>
-    <uc-file-uploader
-      ctx-name="my-uploader"
-      class="uc-light"
-      pubkey="561828245e4c787de2ae"
-      source-list="local, camera, gdrive, dropbox"
-    ></uc-file-uploader>
+    <h2>動画アップロードページ</h2>
+    <p>ファイルを選択してアップロードしてください。</p>
+
+    <!-- Uploadcare ウィジェット -->
+    <input
+      type="hidden"
+      role="uploadcare-uploader"
+      data-public-key="561828245e4c787de2ae"
+      data-tabs="file camera"
+      data-clearable
+    />
   </body>
 </html>
